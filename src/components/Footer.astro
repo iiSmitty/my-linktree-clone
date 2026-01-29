@@ -1,5 +1,4 @@
 ---
-const currentYear = new Date().getFullYear();
 import githubIcon from "../../public/icons/github.svg";
 import linkedinIcon from "../../public/icons/linkedin.svg";
 ---
@@ -39,7 +38,7 @@ import linkedinIcon from "../../public/icons/linkedin.svg";
     </a>
   </div>
   <div class="copyright-text">
-    © {currentYear}. If you can read this, thank a dev.
+    © <span id="current-year"></span>. If you can read this, thank a dev.
   </div>
 </footer>
 
@@ -111,3 +110,7 @@ import linkedinIcon from "../../public/icons/linkedin.svg";
     opacity: 1;
   }
 </style>
+
+<script>
+  document.getElementById('current-year')!.textContent = new Date().getFullYear().toString();
+</script>
