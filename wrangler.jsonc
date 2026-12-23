@@ -1,5 +1,4 @@
-// Cloudflare builds and deploys this from GitHub: main goes live, other
-// branches get a preview.
+// Cloudflare builds and deploys main from GitHub on every push.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "my-linktree-clone",
@@ -7,5 +6,10 @@
   // Static files only, so there is no Worker code to run
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Only reachable through its own domain, not a workers.dev address
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "linktr.andresmit.co.za", "custom_domain": true }
+  ]
 }
