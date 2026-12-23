@@ -1,6 +1,6 @@
 # My Linktree clone
 
-My own version of [Linktree](https://linktr.ee/): one page with all my links, built with [Astro](https://astro.build/) and hosted on [Cloudflare Pages](https://pages.cloudflare.com/).
+My own version of [Linktree](https://linktr.ee/): one page with all my links, built with [Astro](https://astro.build/) and hosted on [Cloudflare Workers](https://workers.cloudflare.com/).
 
 Live at [linktr.andresmit.co.za](https://linktr.andresmit.co.za)
 

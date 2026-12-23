@@ -1,0 +1,11 @@
+// Cloudflare builds and deploys this from GitHub: main goes live, other
+// branches get a preview.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-linktree-clone",
+  "compatibility_date": "2026-12-23",
+  // Static files only, so there is no Worker code to run
+  "assets": {
+    "directory": "./dist"
+  }
+}
