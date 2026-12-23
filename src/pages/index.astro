@@ -1,72 +1,73 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import LinkButton from "../components/LinkButton.astro";
-import profilePic from "../../public/images/me-in-pixels.png";
+import portrait from "../assets/me-in-pixels.png";
+import GithubIcon from "../assets/github.svg";
+import LinkedinIcon from "../assets/linkedin.svg";
 
-// --- Define an interface for your link objects ---
-interface Link {
-  href: string;
-  text: string;
-  target?: "_blank" | "_self"; // Use the same specific type as the component prop
-}
-
-// --- Type your links array using the interface ---
-const links: Link[] = [
+const links = [
   { href: "https://andresmit.co.za", text: "My Portfolio Website" },
   { href: "https://budget.andresmit.co.za", text: "BudgetTracker" },
   { href: "https://card.andresmit.co.za", text: "Code Card" },
   { href: "https://services.andresmit.co.za", text: "Services" },
-  { href: "mailto:info@andresmit.co.za", text: "Contact Me", target: "_self" },
+  { href: "mailto:info@andresmit.co.za", text: "Contact Me" },
 ];
+
+const socials = [
+  { href: "https://github.com/iiSmitty", name: "GitHub", Icon: GithubIcon },
+  {
+    href: "https://www.linkedin.com/in/andrezsmit/",
+    name: "LinkedIn",
+    Icon: LinkedinIcon,
+  },
+];
+
+// Web links open in a new tab. A mailto link should not leave a blank tab behind.
+const newTab = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {};
 ---
 
-<BaseLayout title="127.0.0.1">
-  {/* --- Profile Picture Section --- */}
-  <div class="profile-picture-container">
-    <img
-      src={profilePic.src}
-      alt="Pixel art profile picture of André Smit"
-      width="140"
-      height="140"
-      class="profile-picture"
+<BaseLayout
+  title="André Smit"
+  description="All my links in one place: my website, projects and how to reach me."
+>
+  <header>
+    <Image
+      src={portrait}
+      alt="Pixel art portrait of André Smit"
+      width={140}
+      densities={[1, 2, 3]}
+      loading="eager"
+      class="portrait"
     />
-  </div>
+    <h1>André Smit</h1>
+    <p class="muted">Problem Solver</p>
+    <ul class="socials">
+      {
+        socials.map(({ href, name, Icon }) => (
+          <li>
+            <a href={href} aria-label={name} {...newTab(href)}>
+              <Icon width={24} height={24} aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
 
-  <div class="profile-section" style="text-align: center; margin-bottom: 2rem;">
-    <h2 style="margin-bottom: 0.2rem;">André Smit</h2>
-    <p class="text-muted">Problem Solver</p>
-  </div>
+  <main>
+    <ul class="links">
+      {
+        links.map(({ href, text }) => (
+          <li>
+            <a href={href} {...newTab(href)}>
+              {text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
 
-  <div class="links-container">
-    {
-      links.map((link) => (
-        // Now TypeScript knows link.target is compatible
-        <LinkButton href={link.href} text={link.text} target={link.target} />
-      ))
-    }
-  </div>
+  <footer class="muted">If you can read this, thank a dev.</footer>
 </BaseLayout>
-
-<style>
-  /* Center the picture container */
-  .profile-picture-container {
-    text-align: center; /* Center the inline-block image */
-    margin-bottom: 1rem; /* Space below the picture */
-  }
-
-  .profile-picture {
-    display: inline-block; /* Allow text-align center to work */
-
-    /* Crucial for Pixel Art: Prevent blurring */
-    image-rendering: pixelated;
-    image-rendering: crisp-edges; /* Fallback for older browsers */
-
-    /* Ensure it respects theme background */
-    background-color: var(--color-container-bg);
-  }
-
-  /* Add any page-specific styles if needed */
-  .links-container {
-    /* Styles for the container holding all link buttons */
-  }
-</style>
